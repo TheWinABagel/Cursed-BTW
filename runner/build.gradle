@@ -62,9 +62,9 @@ def seedCustomMinecraft = {
     def customServerJar = file('game/btw-server-release.jar')
 
     if (!customClientJar.exists() || !customServerJar.exists()) {
-        println("************************************************")
-        println("ERROR: CANNOT FIND runner/game/btw-client-release.jar AND/OR runner/game/btw-server-release.jar. THE RUNNER WILL NOT WORK UNTIL THOSE FILES EXIST")
-        println("************************************************")
+        logger.log(LogLevel.ERROR, "************************************************")
+        logger.log(LogLevel.ERROR, "ERROR: CANNOT FIND runner/game/btw-client-release.jar AND/OR runner/game/btw-server-release.jar. THE RUNNER WILL NOT WORK UNTIL THOSE FILES EXIST")
+        logger.log(LogLevel.ERROR, "************************************************")
         return
     }
 
@@ -153,9 +153,14 @@ moveIntermediaries {
     def serverIntermed = path.resolve("server-intermediary.jar")
     def extrasJars = file("${projectDir.parent}/extras_jars")
     extrasJars.mkdir()
-
-    Files.copy(clientIntermed, extrasJars.toPath().resolve("btw-client-intermediary.jar"), StandardCopyOption.REPLACE_EXISTING)
-    Files.copy(serverIntermed, extrasJars.toPath().resolve("btw-server-intermediary.jar"), StandardCopyOption.REPLACE_EXISTING)
+    if (clientIntermed.toFile().exists() && serverIntermed.toFile().exists()) {
+        Files.copy(clientIntermed, extrasJars.toPath().resolve("btw-client-intermediary.jar"), StandardCopyOption.REPLACE_EXISTING)
+        Files.copy(serverIntermed, extrasJars.toPath().resolve("btw-server-intermediary.jar"), StandardCopyOption.REPLACE_EXISTING)
+        logger.info("Successfully moved client and server intermediaries")
+    } else {
+        def message = "WARNING: Either client or server intermediary didn't exist, so files were not moved: '" + clientIntermed + "', and '" + serverIntermed + "'"
+        logger.log(LogLevel.WARN, message)
+    }
 }
 
 unzipClient {
