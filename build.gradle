@@ -204,7 +204,7 @@ tasks.register('runClientPatch', JavaExec) {
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'net.superblaubeere27.asmdelta.Main'
     jvmArgs = ['-Xss16M']
-    args = ["--jar1", "vanilla-client-release.jar", "--jar2", "btw-client-release.jar", "-o", "./output-client-release.patch"]
+    args = ["--jar1", "vanilla-client-intermediary.jar", "--jar2", "btw-client-intermediary.jar", "-o", "./output-client-intermediary.patch"]
 }
 
 tasks.register('runServerPatch', JavaExec) {
@@ -212,7 +212,7 @@ tasks.register('runServerPatch', JavaExec) {
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'net.superblaubeere27.asmdelta.Main'
     jvmArgs = ['-Xss16M']
-    args = ["--jar1", "vanilla-server-release.jar", "--jar2", "btw-server-release.jar", "-o", "./output-server-release.patch"]
+    args = ["--jar1", "vanilla-server-intermediary.jar", "--jar2", "btw-server-intermediary.jar", "-o", "./output-server-intermediary.patch"]
 }
 
 //Run this after
